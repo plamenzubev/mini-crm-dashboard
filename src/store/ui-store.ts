@@ -28,9 +28,25 @@ export const useUiStore = create<UiState>()(
     }),
     {
       name: "mini-crm-ui",
-      onRehydrateStorage: () => () => {
-        useUiStore.getState().setHasHydrated(true);
-      },
+      partialize: (state) => ({
+        theme: state.theme,
+        isAuthenticated: state.isAuthenticated,
+        userEmail: state.userEmail,
+      }),
     }
   )
 );
+
+// Set up once the store itself is fully constructed, so this never races with
+// create()'s own synchronous rehydration pass (that race is what caused a
+// silent, permanently-blank dashboard in production builds - see commit history).
+// The `.persist` namespace only exists in the browser (there's no storage to
+// rehydrate from during server-side prerendering), so guard for that too.
+if (typeof window !== "undefined") {
+  useUiStore.persist.onFinishHydration(() => {
+    useUiStore.getState().setHasHydrated(true);
+  });
+  if (useUiStore.persist.hasHydrated()) {
+    useUiStore.setState({ hasHydrated: true });
+  }
+}
