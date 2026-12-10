@@ -10,6 +10,8 @@ interface UiState {
   userEmail: string | null;
   login: (email: string) => void;
   logout: () => void;
+  hasHydrated: boolean;
+  setHasHydrated: (value: boolean) => void;
 }
 
 export const useUiStore = create<UiState>()(
@@ -21,7 +23,14 @@ export const useUiStore = create<UiState>()(
       userEmail: null,
       login: (email: string) => set({ isAuthenticated: true, userEmail: email }),
       logout: () => set({ isAuthenticated: false, userEmail: null }),
+      hasHydrated: false,
+      setHasHydrated: (value: boolean) => set({ hasHydrated: value }),
     }),
-    { name: "mini-crm-ui" }
+    {
+      name: "mini-crm-ui",
+      onRehydrateStorage: () => () => {
+        useUiStore.getState().setHasHydrated(true);
+      },
+    }
   )
 );

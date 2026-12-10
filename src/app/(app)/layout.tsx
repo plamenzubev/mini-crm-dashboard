@@ -7,18 +7,18 @@ import { Topbar } from "@/components/layout/Topbar";
 import { useUiStore } from "@/store/ui-store";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
-  const { isAuthenticated, theme } = useUiStore();
+  const { isAuthenticated, theme, hasHydrated } = useUiStore();
   const router = useRouter();
 
   useEffect(() => {
-    if (!isAuthenticated) router.replace("/login");
-  }, [isAuthenticated, router]);
+    if (hasHydrated && !isAuthenticated) router.replace("/login");
+  }, [hasHydrated, isAuthenticated, router]);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
   }, [theme]);
 
-  if (!isAuthenticated) return null;
+  if (!hasHydrated || !isAuthenticated) return null;
 
   return (
     <div className="flex flex-1">
