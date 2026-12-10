@@ -4,7 +4,7 @@ A demo business dashboard (CRM-style) built to showcase a modern frontend stack:
 customer management, KPIs, charts, filtering/sorting/pagination, forms with
 validation, i18n, dark mode and accessibility basics.
 
-**Live demo:** _add your Vercel URL here after deploying_
+**Live demo:** https://mini-crm-dashboard-three-liard.vercel.app (any email/password works)
 
 ## Why this project
 
